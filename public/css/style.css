@@ -1,64 +1,71 @@
 @import url('https://fonts.googleapis.com/css2?family=Agbalumo&family=Cormorant:wght@700&display=swap');
+
 body {
-    font-size: 12pt;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1.0em;
 }
 
-p {
-    color: red;
+.ingredient {
+  font-weight: bold;
 }
 
-h1 {
-    font-family: 'Agbalumo';
-    font-size: 36pt;
-}
-main, header, footer, nav ul {
-    max-width: 40rem;
-    margin: 0 auto 0 auto;
-}
-main {
-    background-color: bisque;
+section {
+  margin: 20px;
+  padding: 20px;
 }
 
-/* nav ul li {
-    display: inline-block;
-    background-color: grey;
-    padding: 1em;
-    margin: 1em;
-} */
-
-header {
-    background-image: url("../img/polacks.jpg");
-    background-size: cover;
-    overflow: hidden;
-    width: 100%;
-    height: 200px;
-    opacity: 0.5;
+#burgers {
+  background-color: black;
+  color: white;
+  border: 2px dashed white;
 }
 
-header h1 {
-    width:40rem;
-    margin: 0 auto;
-    text-align: center;
+#contact {
+  border: 2px dashed black;
 }
 
-nav ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 9.25em);
-    gap: 1em;
-    padding: 0;
+button {
+  margin: 20px;
+  padding: 10px 15px;
 }
 
-nav li {
-    display: block;
-    background-color: grey;
-    padding: 1em;
+button:hover {
+  background-color: #d4edda;
+  cursor: pointer;
 }
 
-.Very-good {
-    color: green;
+#header-box {
+  position: relative;
+  margin: 20px;
+  height: 200px;
+  overflow: hidden;
 }
 
-.Master {
-    color: green;
-    font-weight: bold;
+#header-box img {
+  width: 100%;
+  height: auto;
+  opacity: 0.5;
+}
+
+#header-box h1 {
+  position: absolute;
+  top: 50px;
+  left: 40px;
+  margin: 0;
+}
+
+.wrapper {
+  display: grid;
+  grid-gap: 20px;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.burger-item {
+  padding: 20px;
+}
+
+.burger-item img {
+  width: 220px;
+  height: 180px;
+  object-fit: cover;
 }

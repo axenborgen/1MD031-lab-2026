@@ -1,22 +1,26 @@
 <!DOCTYPE HTML>
 <html lang="en">
    <head>
+        <link rel="stylesheet" type="text/css" href="/css/style.css">
        <title>Hamburgare!!</title>
        <meta charset="utf-8"/>
    </head>
    <body>
-    <header>
+    <header id="header-box">
+        <img src="https://blogg.guestro.se/wp-content/uploads/2022/06/hamburgeriet-vasterasguestro-2022-1024x383.jpg" alt="Restaurant background">
         <h1> Välkhommen till BUHRGER ONE</h1>
             Da da da da daaaa jag älskar det
     </header>
     
 
     <main>
-        <section>
+        <section id="burgers">
            <h2>Vilken burgare skaru ha?</h2>
-             <p>Lägg till de bugarna som ser smarrigast ut walla</p> 
-             <div style="display: inline-block">
-             <h3>
+             <p>Lägg till de bugarna som ser smarrigast ut! </p> 
+             
+             <div class="wrapper">
+                <div class="burger-item">
+             <p>
                 <img src="https://www.seriouseats.com/thmb/bJ84GHIq55N_3_XKTocrRC_UyzY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/20250828-SEA-SloppyJoes-QiAi-09-fd6d662a0aaa43d9a4780b70047230ae.jpg" alt="Span" title="Den är så sloppy!" style="width: 200px">
                 <br />
                 Sloppy Joel <br />
@@ -26,12 +30,12 @@
                     <li>Lök</li>
                     <li>Paprika</li>
                     <li>Mer sås</li>
-                    <li>Innehåller laktos</li>
+                    <li>Innehåller <span class="ingredient">laktos</span></li>
                 </ul>
-                </h3>
-             </div>
-             <div style="display: inline-block">
-             <h3>
+            </p>
+                </div>
+                <div class="burger-item">
+             <p>
                 <img src="https://thumbs.dreamstime.com/b/crazy-burger-cartoon-vector-illustration-43762473.jpg" alt="Span" title="AHHHHHHH!!!" style="width: 200px">
                 <br />
                 Den galna burgaren <br />
@@ -42,22 +46,23 @@
                     <li>Tomät</li>
                     <li>En galen mängd god smak</li>
                     <li>Ketchus</li>
-                    <li>Kan innehålla spår av gluten</li>
+                    <li>Kan innehålla spår av <span class="ingredient">gluten</span></li>
                 </ul>
-            </h3>
-             </div>
-             <div style="display: inline-block">
-             <h3>
+            </p>
+                </div>
+                <div class="burger-item">
+             <p>
                 <img src="https://www.greenqueen.com.hk/wp-content/uploads/2020/02/burger-king-moldy-whopper.png" alt="Span" title="Eeeewwwww" style="width: 200px">
                 <br />
                 Den äckliga burgaren <br />
                 <ul>
                     <li>Samma som den galna burgaren fast utan "En galen mängd god smak"</li>
                     <li>Mögel</li>
-                    <li>Stor mängd gluten</li>
+                    <li>Innehåller stor mängd <span class="ingredient">gluten</span></li>
                 </ul>
-                </h3>
-             </div>
+            </p>
+                </div>
+            </div>    
         </section>
 
 
@@ -108,11 +113,11 @@
                     </p>
 
                     </form>
-
-                    <button type="submit">
-                        <img src="https://www.shutterstock.com/image-vector/submit-button-600w-332371403.jpg" alt="Send icon" width="50"> Place my order
-                    </button>
         </section>
+
+        <button type="submit">
+            <img src="https://cdn3d.iconscout.com/3d/premium/thumb/submit-button-3d-icon-png-download-11222826.png" alt="Send icon" width="100">
+        </button>
 
 
      <footer>
