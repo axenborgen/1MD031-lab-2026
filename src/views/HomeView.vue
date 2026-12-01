@@ -2,7 +2,7 @@
 <div>
 
     <header id="header-box">
-        <img src="https://blogg.guestro.se/wp-content/uploads/2022/06/hamburgeriet-vasterasguestro-2022-1024x383.jpg" alt="Restaurant background">
+        <img src="https://as1.ftcdn.net/v2/jpg/07/23/44/18/1000_F_723441844_VGgC6o4kdqUVfffxo1hqNBZV3yTpdp6I.jpg" alt="Restaurant background">
         <h1> Välkhommen till BUHRGER ONE</h1>
             Da da da da daaaa jag älskar det
     </header>
@@ -24,25 +24,17 @@
 
         <section id="contact">
           <h2>Kundinformation</h2>
-          <p>Alltså vi måste ju veta var vi kan leeverera den saftiga buragren någonstans</p>
+          <p>Alltså vi måste ju veta var vi kan leeeverera den saftiga buragren någonstans</p>
           <form>
             <p>
               <label for="fullname">Full name</label><br>
               <input type="text" id="fullname" v-model="fullName" placeholder="First- and Last name" required>
-              {{ fullName }}
             </p>
             <p>
               <label for="email">E-mail</label><br>
               <input type="email" id="email" v-model="email" placeholder="E-mail address" required>
             </p>
-            <p>
-              <label for="street">Street</label><br>
-              <input type="text" id="street" v-model="street" placeholder="Street name" required>
-            </p>
-            <p>
-              <label for="housenumber">House number</label><br>
-              <input type="number" id="housenumber" v-model="houseNumber" placeholder="House number">
-            </p>
+
             <p>
               <label for="paymentmethod">Payment method</label><br>
               <select id="paymentmethod" v-model="paymentMethod">
@@ -65,26 +57,45 @@
               <label for="undisclosed">Do not wish to provide</label>
             </p>
           </form>
+          <p>Välj leveransplats genom att klicka på kartan:</p>
+              <div id="map-container">
+                <div id="map" v-on:click="setLocation">
+                  <div v-bind:style="{ left: location.x + 'px', top: location.y + 'px' }">T
+                  </div>
+                </div>
+              </div>
         </section>
 
         <button type="button" v-on:click="placeOrder">
-          <img src="https://cdn3d.iconscout.com/3d/premium/thumb/submit-button-3d-icon-png-download-11222826.png" alt="Send icon" width="100">
+          <img src="https://thumbs.dreamstime.com/b/knappen-best%C3%A4ller-nu-107614469.jpg" alt="Send icon" width="500">
         </button>
 
     </main>
      <footer>
-        <hr>
-        Konakt info ksk
+        <h3>Öppetider:</h3>
+        <p>Måndag
+            11:00 - 20:00<br />
+            Tisdag
+            11:00 - 20:00<br />
+            Onsdag
+            11:00 - 20:00<br />
+            Torsdag
+            11:00 - 20:00<br />
+            Fredag
+            11:00 - 21:00<br /> 
+            Lördag
+            12:00 - 20:00<br /> 
+            Söndag
+            12:00 - 20:00
+        </p>
+        
+        <h3>Kontakta oss</h3>
+        <p>Vi vill helst inte höra från dig! Kontakta oss via e-post eller inte alls 
         <br />
-        <span>This is an in-line element</span>
-        <br />
-        <a href="http://www.google.com/">This is an in-line element</a><br />
-        <img src="http://www.irisa.fr/celtique/genet/span/span.gif" alt="Span" title="Another in-line element" style="width: 200px">
-        <br />
+          buhrger.one@fetahamburgare.org
+        </p>
      </footer>
-    <div id="map" v-on:click="addOrder">
-    click here
-    </div>
+
 </div>
 </template>
 
@@ -104,7 +115,6 @@ function MenuItem(name, kCal, url, lactose, gluten) {
 }
 
 
-
 export default {
   name: 'HomeView',
   components: {
@@ -115,37 +125,44 @@ export default {
       burgers: menu,
       fullName: '',
       email: '',
-      street: '',
-      houseNumber: '',
       paymentMethod: 'Card',
       gender: 'undisclosed',
-      orderedBurgers: {}
+      orderedBurgers: {},
+      location: {x: 0, y: 0}
     }
   },
   methods: {
     getOrderNumber: function () {
       return Math.floor(Math.random()*100000);
     },
-    addOrder: function (event) {
-      var offset = {x: event.currentTarget.getBoundingClientRect().left,
-                    y: event.currentTarget.getBoundingClientRect().top};
-      socket.emit("addOrder", { orderId: this.getOrderNumber(),
-                                details: { x: event.clientX - 10 - offset.x,
-                                           y: event.clientY - 10 - offset.y },
-                                orderItems: ["Beans", "Curry"]
-                              }
-                 );
+    setLocation: function (event) {
+      var offset = {
+        x: event.currentTarget.getBoundingClientRect().left,
+        y: event.currentTarget.getBoundingClientRect().top
+      };
+      this.location.x = event.clientX - 10 - offset.x;
+      this.location.y = event.clientY - 10 - offset.y;
     },
     placeOrder: function () {
       console.log(
         this.fullName,
         this.email,
-        this.street,
-        this.houseNumber,
         this.paymentMethod,
         this.gender,
         this.orderedBurgers
       );
+      socket.emit("addOrder", {
+        orderId: this.getOrderNumber(),
+        details: {
+          x: this.location.x,
+          y: this.location.y,
+          fullName: this.fullName,
+          email: this.email,
+          paymentMethod: this.paymentMethod,
+          gender: this.gender
+        },
+        orderItems: this.orderedBurgers
+      });
     },
     addToOrder: function (event) {
       this.orderedBurgers[event.name] = event.amount;
@@ -159,7 +176,7 @@ export default {
 
 body {
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-  font-size: 1.0em;
+  font-size: 1.1em;
 }
 
 .ingredient {
@@ -174,7 +191,7 @@ section {
 #burgers {
   background-color: black;
   color: white;
-  border: 2px dashed white;
+  border: 6px dashed white;
 }
 
 #contact {
@@ -182,8 +199,8 @@ section {
 }
 
 button {
-  margin: 20px;
-  padding: 10px 15px;
+  margin: 30px;
+  padding: 1px 1px;
 }
 
 button:hover {
@@ -200,7 +217,9 @@ button:hover {
 
 #header-box img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
   opacity: 0.5;
 }
 
@@ -226,9 +245,27 @@ button:hover {
   height: 180px;
   object-fit: cover;
 }
-  #map {
-    width: 300px;
-    height: 300px;
-    background-color: red;
-  }
+#map-container {
+  width: 100%;
+  height: 400px;
+  overflow: scroll;
+  border: 1px solid black;
+}
+
+#map {
+  position: relative;
+  width: 1920px;
+  height: 1078px;
+  background: url("/img/polacks.jpg");
+}
+
+#map div {
+  position: absolute;
+  background: black;
+  color: white;
+  border-radius: 10px;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+}
 </style>
